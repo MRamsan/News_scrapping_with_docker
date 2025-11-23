@@ -25,7 +25,8 @@ def get_spark():
 spark = get_spark()
 
 
-NEWS_API_KEY = st.secrets["NEWS_API_KEY"]
+import os
+NEWS_API_KEY = os.getenv("NEWS_API_KEY")
 
 
 def fetch_news(topic, page_size=5):
@@ -138,4 +139,5 @@ if st.button("Run"):
                     y='count',
                     color='sentiment'
                 )
+
                 st.altair_chart(chart, use_container_width=True)
